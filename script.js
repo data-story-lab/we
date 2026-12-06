@@ -4,6 +4,8 @@
   const SUPABASE_URL = "https://gmghzvsllklmnjtvwixv.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v7XrHNr943DD81ki3rX9KA_4iYuRr6o";
   const OWNER_UID = "b21028dd-b5b9-448c-affa-dd099e46a769";
+  // Store cat photos in an existing week slot and distinguish them by path.
+  const CAT_GALLERY_WEEK = 6;
   const FIELD_INFO = [
     ["happened", "What happened this week?", "Describe the key events, classes, or experiences..."],
     ["learned", "What did I learn?", "What ideas, skills, or insights did I gain?"],
@@ -51,6 +53,171 @@
     dialog._image = image;
     dialog._caption = caption;
     document.body.append(dialog);
+  }
+
+  function renderCatPhotoControls() {
+    const controls = document.getElementById("cat-photo-controls");
+    const access = document.getElementById("cat-photo-access");
+    if (!controls || !access) return;
+    const owner = !!currentUser && currentUser.id === OWNER_UID;
+    controls.hidden = !owner;
+    access.hidden = owner;
+  }
+
+  function openLightbox(image, caption = "") {
+    const lightbox = document.getElementById("image-lightbox");
+    lightbox._image.src = image.src;
+    lightbox._image.alt = image.alt;
+    lightbox._caption.textContent = caption;
+    lightbox.showModal();
+  }
+
+  async function loadCatGallery() {
+    const gallery = document.getElementById("cat-gallery");
+    const status = document.getElementById("cat-photo-status");
+    if (!gallery || !status || !client) return;
+
+    status.textContent = "Loading cat photos…";
+    gallery.replaceChildren();
+    const { data, error } = await client
+      .from("reflection_images")
+      .select("id, storage_path, caption, created_at")
+      .eq("week_number", CAT_GALLERY_WEEK)
+      .like("storage_path", "%/cats/%")
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      status.textContent = "Could not load cat photos: " + error.message;
+      return;
+    }
+    if (!data || data.length === 0) {
+      status.textContent = "Your cat photos will appear here after you upload them.";
+      return;
+    }
+
+    status.textContent = "";
+    data.forEach(item => {
+      const card = make("figure", "cat-photo-card");
+      const image = make("img");
+      const { data: urlData } = client.storage
+        .from("reflection-images")
+        .getPublicUrl(item.storage_path);
+      image.src = urlData.publicUrl;
+      image.alt = "Cat photo";
+      image.loading = "lazy";
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute("aria-label", "View larger cat photo");
+      image.addEventListener("click", () => openLightbox(image));
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(image);
+        }
+      });
+      card.append(image);
+
+      if (currentUser && currentUser.id === OWNER_UID) {
+        const remove = make("button", "cat-photo-delete", "Delete");
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Delete cat photo");
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Delete this cat photo?")) return;
+          remove.disabled = true;
+          status.textContent = "Deleting photo…";
+          const { error: storageError } = await client.storage
+            .from("reflection-images")
+            .remove([item.storage_path]);
+          if (storageError) {
+            status.textContent = "Delete failed: " + storageError.message;
+            remove.disabled = false;
+            return;
+          }
+          const { error: recordError } = await client
+            .from("reflection_images")
+            .delete()
+            .eq("id", item.id);
+          if (recordError) {
+            status.textContent = "The photo file was removed, but its record could not be deleted: " + recordError.message;
+            return;
+          }
+          await loadCatGallery();
+        });
+        card.append(remove);
+      }
+
+      gallery.append(card);
+    });
+  }
+
+  async function uploadCatPhotos() {
+    const filesInput = document.getElementById("cat-photo-files");
+    const uploadButton = document.getElementById("cat-photo-upload");
+    const status = document.getElementById("cat-photo-status");
+    if (!client || !currentUser || currentUser.id !== OWNER_UID) return;
+    const files = [...(filesInput?.files || [])];
+    if (!files.length) {
+      status.textContent = "Choose one or more cat photos first.";
+      return;
+    }
+
+    uploadButton.disabled = true;
+    for (let index = 0; index < files.length; index++) {
+      const file = files[index];
+      if (!file.type.startsWith("image/")) {
+        status.textContent = "Please choose image files only.";
+        uploadButton.disabled = false;
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        status.textContent = file.name + " is too large. Each photo must be 10 MB or less.";
+        uploadButton.disabled = false;
+        return;
+      }
+
+      status.textContent = "Uploading photo " + (index + 1) + " of " + files.length + "…";
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = OWNER_UID + "/cats/" + Date.now() + "-" + index + "-" + safeName;
+      const { error: uploadError } = await client.storage
+        .from("reflection-images")
+        .upload(path, file, { upsert: false, contentType: file.type });
+      if (uploadError) {
+        status.textContent = "Upload failed: " + uploadError.message;
+        uploadButton.disabled = false;
+        return;
+      }
+
+      const { error: recordError } = await client
+        .from("reflection_images")
+        .insert({
+          user_id: currentUser.id,
+          week_number: CAT_GALLERY_WEEK,
+          storage_path: path,
+          caption: ""
+        });
+      if (recordError) {
+        await client.storage.from("reflection-images").remove([path]);
+        status.textContent = "Could not save photo details: " + recordError.message;
+        uploadButton.disabled = false;
+        return;
+      }
+    }
+
+    filesInput.value = "";
+    uploadButton.disabled = true;
+    status.textContent = "Cat photos uploaded successfully.";
+    await loadCatGallery();
+  }
+
+  function prepareCatGallery() {
+    const filesInput = document.getElementById("cat-photo-files");
+    const uploadButton = document.getElementById("cat-photo-upload");
+    if (!filesInput || !uploadButton) return;
+    filesInput.addEventListener("change", () => {
+      uploadButton.disabled = !filesInput.files.length;
+    });
+    uploadButton.addEventListener("click", uploadCatPhotos);
+    renderCatPhotoControls();
   }
 
   function setStatus(week, message, state = "") {
@@ -129,6 +296,7 @@
       message.textContent = "Signed in. You can now edit and save weekly reflections.";
     }
     renderEditors();
+    renderCatPhotoControls();
   }
 
   function makeEditor(week, page) {
@@ -230,6 +398,7 @@
       .from("reflection_images")
       .select("id, user_id, week_number, storage_path, caption, created_at")
       .eq("week_number", week)
+      .not("storage_path", "like", "%/cats/%")
       .order("created_at", { ascending: true });
 
     if (error) {
@@ -498,16 +667,22 @@
 
     if (!window.supabase?.createClient) {
       document.querySelectorAll(".save-status").forEach(n => n.textContent = "Supabase library did not load. Refresh the page.");
+      const catStatus = document.getElementById("cat-photo-status");
+      if (catStatus) catStatus.textContent = "Photo storage did not load. Refresh the page.";
       return;
     }
     if (SUPABASE_PUBLISHABLE_KEY === "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE") {
       document.querySelectorAll(".save-status").forEach(n => n.textContent = "Setup needed: add your Supabase Publishable key in script.js.");
       const message = document.querySelector(".account-message");
       if (message) message.textContent = "Open script.js and replace PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE with your Publishable key.";
+      const catStatus = document.getElementById("cat-photo-status");
+      if (catStatus) catStatus.textContent = "Photo storage setup is needed before photos can be shown.";
       return;
     }
 
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    prepareCatGallery();
+    loadCatGallery();
     client.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
       updateAccountPanel();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Little Journey</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261206-cat-gallery">
 </head>
 <body>
 <div class="paper-shell">
@@ -108,12 +108,13 @@
       <div class="section-heading cat-heading">
         <span class="cat-doodle">♧</span><div><h1>My Cats</h1><span class="red-scribble"></span></div>
       </div>
-      <div class="cat-grid">
-        <article class="cat-card"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=900&q=85" alt="A grey and white cat"><h3>Mochi</h3><p>The curious one. Loves exploring and watching the windows.</p></article>
-        <article class="cat-card"><img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?auto=format&fit=crop&w=900&q=85" alt="An orange cat"><h3>Luna</h3><p>The gentle one. Loves sleeping and soft blankets. <b>♡</b></p></article>
-        <article class="cat-card wide-cat"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1200&q=85" alt="Two cats together"><div class="hand-note">Best friends<br>forever ♡</div></article>
-      </div>
-      <footer class="page-footer"><span>Good cats, good mood.</span><span class="paw">✣ ♡</span></footer>
+      <section class="cat-photo-controls" id="cat-photo-controls" aria-label="Upload cat photos" hidden>
+        <label class="cat-photo-picker">Choose cat photos<input id="cat-photo-files" type="file" accept="image/*" multiple></label>
+        <button class="reflection-button" id="cat-photo-upload" type="button" disabled>Upload photos</button>
+      </section>
+      <p class="cat-photo-access" id="cat-photo-access">To upload your own photos, sign in on <a href="#reflections">Reflections</a> first.</p>
+      <p class="cat-photo-status" id="cat-photo-status" role="status">Loading cat photos…</p>
+      <div class="cat-gallery" id="cat-gallery" aria-live="polite"></div>
     </section>
 
     <section class="page" id="week1" data-page="week1">
@@ -143,6 +144,6 @@
   </main>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js?v=20261206-weeks12-lightbox"></script>
+<script src="script.js?v=20261206-cat-gallery"></script>
 </body>
 </html>

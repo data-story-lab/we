@@ -62,11 +62,17 @@ h1,h2,h3,.hand-note,.category-card h2,.week-badge strong,.cat-card h3{font-famil
 .project-row h3{font-size:18px;color:var(--ink);margin:0 0 4px}.project-row p{font-size:10px;margin:0 0 7px;max-width:470px}.project-row a{color:var(--ink);font-size:10px}
 .practice-note{right:25px;top:65px;transform:rotate(-10deg)}
 .cat-heading{display:flex;gap:18px;align-items:center}.cat-doodle{font-size:45px;color:var(--ink)}
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 20px}
-.cat-card{position:relative;background:#fff9e9c9;padding:9px;border:1px solid #d5c5a8;border-radius:8px;box-shadow:0 3px 5px #44341c17}
-.cat-card img{width:100%;height:170px;object-fit:cover;border-radius:4px;filter:sepia(.1)}
-.cat-card h3{font-size:23px;color:var(--ink);margin:3px 10px 0}.cat-card p{font-size:10px;margin:0 10px 8px}.cat-card p b{color:var(--red)}
-.wide-cat{grid-column:1/-1;display:flex;align-items:center;min-height:140px}.wide-cat img{height:135px;width:75%;object-fit:cover}.wide-cat .hand-note{right:18px;top:42px}
+.cat-photo-controls{display:flex;align-items:center;gap:12px;margin:20px 20px;padding:14px 16px;background:#fff9e9c9;border:1px dashed #c7b38d;border-radius:8px}
+.cat-photo-picker{display:flex;flex:1;flex-direction:column;gap:5px;color:var(--ink);font:700 15px 'Kalam',cursive;cursor:pointer}
+.cat-photo-picker input{font:11px 'Special Elite',monospace;color:var(--text)}
+.cat-photo-controls[hidden],.cat-photo-access[hidden]{display:none}
+.cat-photo-access,.cat-photo-status{margin:14px 24px;color:#686153;font-size:11px}
+.cat-photo-access a{color:var(--ink);font-weight:bold}
+.cat-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:20px 20px}
+.cat-photo-card{position:relative;min-width:0;margin:0;padding:8px;background:#fff9e9c9;border:1px solid #d5c5a8;border-radius:8px;box-shadow:0 3px 5px #44341c17}
+.cat-photo-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;filter:none;cursor:zoom-in}
+.cat-photo-card img:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cat-photo-delete{position:absolute;top:14px;right:14px;padding:7px 10px;border:0;border-radius:4px;background:#8e3d30dd;color:#fff8e9;font:11px 'Special Elite',monospace;cursor:pointer}
 .week-detail-top{display:flex;align-items:flex-start;justify-content:space-between;margin:5px 25px 0}
 .week-badge{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--ink);color:#fff8e8;transform:rotate(-3deg);clip-path:polygon(3% 0,97% 4%,100% 92%,4% 100%,0 12%)}
 .week-badge>span{font-size:28px}.week-badge strong{display:block;font-size:26px}.week-badge small{font-size:9px}
@@ -77,8 +83,8 @@ h1,h2,h3,.hand-note,.category-card h2,.week-badge strong,.cat-card h3{font-famil
 .reflection-steps h3{font-size:16px;color:var(--ink);margin:0 0 2px}.reflection-steps p,.reflection-steps li{font-size:10px;line-height:1.55}.reflection-steps p{margin:0}.reflection-steps ul{margin:0;padding-left:16px}
 blockquote{display:inline-block;margin:18px 0 0 35px;padding:12px 20px;background:#fff5df;border:1px dashed #c7b38d;font:17px 'Kalam',cursive;color:var(--ink);transform:rotate(-1deg)}
 .empty-note{margin:30px;padding:35px;border:1px dashed #bca986;background:#fff7e7;font:18px 'Kalam',cursive;color:var(--ink)}
-@media(max-width:800px){.paper-shell{margin:8px;padding:20px 18px;border-width:4px}.site-header{align-items:flex-start;flex-direction:column;gap:8px}.brand{font-size:24px}.nav{width:100%;gap:0;justify-content:space-between}.nav a{font-size:11px}.hero-grid{grid-template-columns:1fr;gap:0}.hero-copy{padding:10px 12px}.hero-copy h1{font-size:48px}.photo-collage{min-height:260px}.category-grid{grid-template-columns:1fr;gap:12px}.category-card{min-height:155px}.reflection-note,.practice-note{position:relative;right:auto;top:auto;margin:18px 0 0 65%}.week-list{margin-left:0}.section-heading{margin-left:8px}.section-heading h1{font-size:40px}.project-list{margin-left:0}.project-row{grid-template-columns:105px 1fr;gap:12px}.project-row img{width:105px;height:90px}.cat-grid{margin:20px 0}.cat-card img{height:125px}.week-detail-top{margin:5px 5px 0}.reflection-steps{margin:0 5px}.page-footer{font-size:13px}}
-@media(max-width:460px){.nav a{font-size:9px}.polaroid-one{width:62%}.polaroid-two{width:43%}.hand-note{font-size:15px}.intro{font-size:11px}.week-row{gap:10px;padding:10px}.week-number{width:36px;height:36px}.week-text strong{font-size:19px}.week-text small{font-size:9px}.cat-grid{grid-template-columns:1fr}.wide-cat{grid-column:auto}.wide-cat img{width:70%}.project-row{grid-template-columns:1fr}.project-row img{width:100%;height:145px}.mini-polaroid{width:105px}.mini-polaroid img{height:60px}}
+@media(max-width:800px){.paper-shell{margin:8px;padding:20px 18px;border-width:4px}.site-header{align-items:flex-start;flex-direction:column;gap:8px}.brand{font-size:24px}.nav{width:100%;gap:0;justify-content:space-between}.nav a{font-size:11px}.hero-grid{grid-template-columns:1fr;gap:0}.hero-copy{padding:10px 12px}.hero-copy h1{font-size:48px}.photo-collage{min-height:260px}.category-grid{grid-template-columns:1fr;gap:12px}.category-card{min-height:155px}.reflection-note,.practice-note{position:relative;right:auto;top:auto;margin:18px 0 0 65%}.week-list{margin-left:0}.section-heading{margin-left:8px}.section-heading h1{font-size:40px}.project-list{margin-left:0}.project-row{grid-template-columns:105px 1fr;gap:12px}.project-row img{width:105px;height:90px}.cat-photo-controls{margin:18px 0}.cat-gallery{margin:20px 0}.week-detail-top{margin:5px 5px 0}.reflection-steps{margin:0 5px}.page-footer{font-size:13px}}
+@media(max-width:460px){.nav a{font-size:9px}.polaroid-one{width:62%}.polaroid-two{width:43%}.hand-note{font-size:15px}.intro{font-size:11px}.week-row{gap:10px;padding:10px}.week-number{width:36px;height:36px}.week-text strong{font-size:19px}.week-text small{font-size:9px}.project-row{grid-template-columns:1fr}.project-row img{width:100%;height:145px}.mini-polaroid{width:105px}.mini-polaroid img{height:60px}}
 /* Append this file's contents to the END of your existing style.css */
 .account-panel,.reflection-editor{position:relative;z-index:1;margin:22px 8px;padding:20px 22px;background:rgba(255,249,235,.86);border:1px dashed #c7b38d;border-radius:8px;box-shadow:0 2px 5px #44341c12}
 .account-panel h2,.reflection-editor h2{font:700 25px 'Kalam',cursive;color:var(--ink);margin:0 0 5px}
