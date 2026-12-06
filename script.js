@@ -136,7 +136,7 @@
           const { error: recordError } = await client
             .from("reflection_images")
             .delete()
-            .eq("id", item.id);
+            .eq("storage_path", item.storage_path);
           if (recordError) {
             status.textContent = "The photo file was removed, but its record could not be deleted: " + recordError.message;
             return;
@@ -391,6 +391,8 @@
     const editor = editors.get(week);
     if (!editor || !client) return;
 
+    const requestId = (editor.imageLoadRequest || 0) + 1;
+    editor.imageLoadRequest = requestId;
     editor.imageStatus.textContent = "Loading images…";
     editor.imageGrid.replaceChildren();
 
@@ -400,6 +402,9 @@
       .eq("week_number", week)
       .not("storage_path", "like", "%/cats/%")
       .order("created_at", { ascending: true });
+
+    // Authentication can trigger overlapping loads; only the newest result should render.
+    if (requestId !== editor.imageLoadRequest) return;
 
     if (error) {
       editor.imageStatus.textContent = "Could not load images: " + error.message;
@@ -413,7 +418,11 @@
 
     editor.imageStatus.textContent = "";
 
+    const renderedPaths = new Set();
     data.forEach(item => {
+      // Hide duplicate database rows for the same stored file.
+      if (renderedPaths.has(item.storage_path)) return;
+      renderedPaths.add(item.storage_path);
       const card = make("figure", "reflection-image-card");
       const image = make("img");
       const { data: urlData } = client.storage
