@@ -53,7 +53,7 @@ h1,h2,h3,.hand-note,.category-card h2,.week-badge strong,.cat-card h3{font-famil
 .section-heading p{margin:0 0 0 28px;font:16px 'Kalam',cursive;color:var(--ink)}
 .week-list{max-width:790px;margin:20px 0 0 28px;display:grid;gap:10px}
 .week-row{display:flex;align-items:center;gap:18px;padding:12px 16px;background:rgba(255,250,239,.62);border:1px solid #d7c7aa;border-radius:9px;box-shadow:0 2px 4px #44341c16;text-decoration:none;color:var(--text);transition:transform .15s,background .15s}
-.week-row:hover{transform:translateX(5px);background:#fff9e9}
+.week-row:hover{transform:translateX(5px);background:#fff9e9}.week-row.is-complete{background:#e8efe3;border-color:#a9bd9b}.week-row.is-complete:hover{background:#e1eadb}.week-row.is-complete .week-number{background:#6f8965}
 .week-number{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff7e5;display:grid;place-items:center;box-shadow:0 2px 4px #0003;font-size:14px}
 .week-text{display:flex;flex-direction:column;gap:2px;flex:1}.week-text strong{font:22px 'Kalam',cursive;color:var(--ink)}.week-text small{font-size:10px}.week-text time{font-size:9px;color:#6c6a60;margin-top:3px}.arrow{font-size:22px;color:var(--ink)}
 .reflection-note{right:12px;top:20px;max-width:140px;transform:rotate(-10deg)}

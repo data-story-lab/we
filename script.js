@@ -596,6 +596,11 @@
     }
   }
 
+  function setWeekCompletion(week, completed) {
+    const row = document.querySelector('.week-row[href="#week' + week + '"]');
+    if (row) row.classList.toggle("is-complete", completed);
+  }
+
   function applyRow(week, row) {
     const editor = editors.get(week);
     if (!editor) return;
@@ -605,6 +610,7 @@
       editor.inputs[key].value = values[key];
     });
     savedValues.set(week, values);
+    setWeekCompletion(week, FIELD_INFO.some(([key]) => values[key].trim().length > 0));
     setStatus(week, row
       ? "Last saved: " + new Date(row.updated_at).toLocaleString()
       : "No reflection saved yet.", "");
@@ -663,6 +669,7 @@
       return;
     }
     savedValues.set(week, values);
+    setWeekCompletion(week, FIELD_INFO.some(([key]) => values[key].trim().length > 0));
     setStatus(week, "Saved successfully at " + new Date(data.updated_at).toLocaleString(), "saved");
   }
 
