@@ -40,6 +40,8 @@ h1,h2,h3,.hand-note,.category-card h2,.week-badge strong,.cat-card h3{font-famil
 .category-card h2{font-size:27px;margin:5px 0 2px 48px;color:inherit;line-height:1.1}
 .category-card h2:after{content:"";display:block;width:100px;height:3px;background:var(--red);margin-top:4px;transform:rotate(-4deg)}
 .category-card p{font-size:10px;line-height:1.6;max-width:230px;margin:12px 0 0 48px}
+.cat-update-badge{position:absolute;top:11px;right:12px;display:flex;align-items:center;gap:5px;max-width:calc(100% - 90px);padding:5px 8px;background:#fff6e4;border:1.5px solid var(--red);border-radius:16px;color:var(--ink);font:10px/1.2 'Kalam','PingFang SC',sans-serif;transform:rotate(3deg);box-shadow:0 2px 4px #44341c20}
+.cat-update-icon{font:21px/1 sans-serif;white-space:nowrap}
 .stamp{position:absolute;right:-8px;bottom:2px;transform:rotate(-13deg);border:2px solid #fff0d7;background:var(--red);padding:6px 10px;font:11px 'Special Elite',monospace;color:#fff4db;text-align:center}
 .corner-doodle,.paw{position:absolute;right:20px;bottom:12px;font-size:28px;color:var(--ink)}
 .page-footer{display:flex;justify-content:space-between;align-items:center;margin:26px 8px 0;color:var(--ink);font:16px 'Kalam',cursive}
