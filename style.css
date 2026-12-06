@@ -194,6 +194,64 @@ blockquote{display:inline-block;margin:18px 0 0 35px;padding:12px 20px;backgroun
   overflow-wrap: anywhere;
 }
 
+/* Larger weekly images stay readable, with a click-to-zoom view for detail. */
+.reflection-image-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 20px;
+}
+
+.reflection-image-card img {
+  max-height: 520px;
+  cursor: zoom-in;
+}
+
+.reflection-image-card img:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.image-lightbox {
+  width: min(94vw, 1400px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 48px 18px 18px;
+  border: 2px solid #d5c5a8;
+  border-radius: 8px;
+  background: #fff9e9;
+  color: var(--ink);
+  box-shadow: 0 12px 50px #0008;
+}
+
+.image-lightbox::backdrop {
+  background: #101820d9;
+}
+
+.image-lightbox img {
+  display: block;
+  width: 100%;
+  max-height: calc(94vh - 105px);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff8e9;
+  font: 12px 'Special Elite', monospace;
+  cursor: pointer;
+}
+
+.lightbox-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  font: 16px 'Kalam', cursive;
+}
+
 @media (max-width: 600px) {
   .image-upload-form {
     align-items: stretch;
@@ -209,7 +267,11 @@ blockquote{display:inline-block;margin:18px 0 0 35px;padding:12px 20px;backgroun
   }
 
   .reflection-image-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .reflection-image-card img {
+    max-height: 70vh;
   }
 }

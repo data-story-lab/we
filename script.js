@@ -35,6 +35,24 @@
     window.scrollTo(0, 0);
   }
 
+  function makeImageLightbox() {
+    if (document.getElementById("image-lightbox")) return;
+    const dialog = make("dialog", "image-lightbox");
+    dialog.id = "image-lightbox";
+    const close = make("button", "lightbox-close", "Close ×");
+    close.type = "button";
+    close.addEventListener("click", () => dialog.close());
+    const image = make("img");
+    const caption = make("p", "lightbox-caption");
+    dialog.append(close, image, caption);
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog._image = image;
+    dialog._caption = caption;
+    document.body.append(dialog);
+  }
+
   function setStatus(week, message, state = "") {
     const editor = editors.get(week);
     if (!editor) return;
@@ -236,6 +254,23 @@
       image.src = urlData.publicUrl;
       image.alt = item.caption || "Weekly reflection image";
       image.loading = "lazy";
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute("aria-label", "View larger image: " + image.alt);
+      const openImage = () => {
+        const lightbox = document.getElementById("image-lightbox");
+        lightbox._image.src = image.src;
+        lightbox._image.alt = image.alt;
+        lightbox._caption.textContent = item.caption || "";
+        lightbox.showModal();
+      };
+      image.addEventListener("click", openImage);
+      image.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openImage();
+        }
+      });
       card.append(image);
 
       if (item.caption) {
@@ -347,7 +382,8 @@
 
   function prepareEditors() {
     makeAccountPanel();
-    for (let week = 1; week <= 6; week++) {
+    makeImageLightbox();
+    for (let week = 1; week <= 12; week++) {
       const page = document.querySelector('[data-page="week' + week + '"]');
       if (!page || editors.has(week)) continue;
       // Remove the sample reflection from the original Week 1 page so database
@@ -453,7 +489,7 @@
   }
 
   async function loadAllWeeks() {
-    for (let week = 1; week <= 6; week++) await loadWeek(week);
+    for (let week = 1; week <= 12; week++) await loadWeek(week);
   }
 
   function start() {
