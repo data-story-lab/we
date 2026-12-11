@@ -10,7 +10,7 @@
     ["happened", "What happened this week?", "Describe the key events, classes, or experiences..."],
     ["learned", "What did I learn?", "What ideas, skills, or insights did I gain?"],
     ["challenges", "Challenges and questions", "What was difficult? What questions remain?"],
-    ["next_steps", "Next steps", "What will I do next week?"]
+    ["next_steps", "Additional reflection", "What will I do next week?"]
   ];
 
   const pages = [...document.querySelectorAll("[data-page]")];
